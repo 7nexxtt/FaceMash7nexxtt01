@@ -1,0 +1,218 @@
+<!-- Novo FaceMash Natalino by 7nexxtt -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FaceMash7nexxtt — Especial de Natal</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #8b0000, #1a0000);
+      color: white;
+      text-align: center;
+      padding-bottom: 80px;
+    }
+
+    header {
+      padding: 20px;
+      background: rgba(255, 0, 0, 0.3);
+      border-bottom: 2px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 15px rgba(255,0,0,0.4);
+    }
+
+    header h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      text-shadow: 0 0 10px #ffbbbb;
+    }
+
+    .title {
+      font-size: 2.4rem;
+      margin-top: 25px;
+      text-shadow: 0 0 12px #ff5555;
+    }
+
+    .santa-img {
+      width: 220px;
+      border-radius: 20px;
+      margin: 20px auto;
+      display: block;
+      box-shadow: 0 0 20px rgba(255,255,255,0.4);
+    }
+
+    .match {
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+      transition: opacity 0.3s ease;
+    }
+
+    .hidden { display: none; }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      padding: 15px;
+      border-radius: 18px;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255,0,0,0.3);
+      transition: 0.2s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 28px rgba(255,255,255,0.5);
+    }
+
+    .card img {
+      width: 250px;
+      border-radius: 14px;
+    }
+
+    .winner {
+      margin-top: 40px;
+    }
+
+    .winner-img {
+      width: 300px;
+      border-radius: 18px;
+      box-shadow: 0 0 25px rgba(255,255,255,0.6);
+    }
+
+    #restartBtn {
+      padding: 12px 30px;
+      border: none;
+      background: #ff3333;
+      border-radius: 12px;
+      color: white;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255,0,0,0.5);
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 25px;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>I´am CEO Bitch. 7nexxtt</h2>
+  </header>
+
+  <h1 class="title">FaceMash7nexxtt — Especial de Natal</h1>
+
+  <img class="santa-img" src="https://magarticles.magzter.com/articles/7037/422640/5e7202c04a742/Espionaje-digital-Privacidad-Facebook-Cambridge-Analytica-Citizen-Lab-NSO-Group-Universidad-de-Toronto.jpg"> 
+
+  <div id="match" class="match hidden">
+    <div class="card" id="leftCard"><img id="leftImg"></div>
+    <div class="card" id="rightCard"><img id="rightImg"></div>
+  </div>
+
+  <div id="winnerScreen" class="winner hidden">
+    <h2>🎄 VENCEDORA DO TORNEIO! 🎄</h2>
+    <img id="winnerImg" class="winner-img" />
+    <button id="restartBtn">Reiniciar</button>
+  </div>
+
+  <footer>
+    <p>Site criado como homenagem ao clássico FaceMash, versão natalina by 7nexxtt. 🎅✨<br>
+    Que o espírito competitivo do natal selecione a verdadeira rainha do torneio!</p>
+  </footer>
+
+<script>
+let images = [
+  "https://th.bing.com/th/id/OIP.6s6RsiohOJADd8grwWJjagAAAA?w=158&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
+  "https://th.bing.com/th/id/OIP.do2nMR8S17_89LNL9uZbuwHaHa?w=182&h=182&c=7&r=0&o=7&pid=1.7&rm=3",
+  "https://tse2.mm.bing.net/th/id/OIP.WFDZ0LsL_8o3_ceERftRJAHaNJ?pid=ImgDet&w=184&h=325&c=7&o=7&rm=3",
+  "https://tse2.mm.bing.net/th/id/OIP._X3jAoiqRaEY0JKbGeJy9gHaNK?rs=1&pid=ImgDetMain&o=7&rm=3",
+  "https://tse4.mm.bing.net/th/id/OIP.Xl3QzE8VW-KORYupLWTVkAHaL2?pid=ImgDet&w=184&h=293&c=7&o=7&rm=3",
+  "https://th.bing.com/th/id/OIP.wX9xJpA0N4-NzHffwtjZzgHaHa?w=183&h=182&c=7&r=0&o=7&pid=1.7&rm=3",
+  "https://th.bing.com/th/id/OIP.K9wUGeTM_4-SvSdrIO8K9wHaIl?w=162&h=188&c=7&r=0&o=7&pid=1.7&rm=3",
+  "https://th.bing.com/th/id/OIP.O767S3jb9CUy6PyT2rcbygHaLH?w=115&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
+  "https://th.bing.com/th/id/OIP.O5vavV6Z3K69qjJnUnW18gHaNA?w=115&h=195&c=7&r=0&o=7&pid=1.7&rm=3",
+  "https://th.bing.com/th/id/OIP.4mkwMg3V1LKuBF8VTrTNbgHaMW?w=115&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
+  "https://th.bing.com/th/id/OIP.zM0MMlRQhTJUnb_IA6V7IQHaLH?w=127&h=192&c=7&r=0&o=7&pid=1.7&rm=3",
+  "https://th.bing.com/th/id/OIP.xAnR-0zbnbli98r25szVmgHaMT?w=115&h=192&c=7&r=0&o=7&pid=1.7&rm=3",
+  "https://th.bing.com/th/id/OIP.Ti7aSC5zUKCwi3_LSKm6mAHaNK?w=115&h=187&c=7&r=0&o=7&pid=1.7&rm=3",
+  "https://th.bing.com/th/id/OIP.R94yEvWll1NQx7VZcVtrfwHaKu?w=115&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
+  "https://th.bing.com/th/id/OIP.4AlKErpDur9gVcSRkm-IAAHaHa?w=154&h=180&c=7&r=0&o=7&pid=1.7&rm=3",
+
+  // NOVAS 5
+  "https://th.bing.com/th/id/OIP.q-fQ95rbUs5yTCS0owlr5AHaLH?w=204&h=306&c=7&r=0&o=7&pid=1.7&rm=3",
+  "https://th.bing.com/th/id/OIP.Cbg5JNobhwwG_TWH4RUyYgHaJ4?w=205&h=273&c=7&r=0&o=7&pid=1.7&rm=3",
+  "https://th.bing.com/th/id/OIP.qL__AC6-GEHrA8TJB3AJTQHaHa?w=205&h=205&c=7&r=0&o=7&pid=1.7&rm=3",
+  "https://th.bing.com/th/id/OIP.3a3Eo5REMYOt-NEUvxnYhAHaKl?w=205&h=292&c=7&r=0&o=7&pid=1.7&rm=3",
+  "https://th.bing.com/th/id/OIP.CiMOZX3RKpfnTlNf5YSHVgHaMd?w=192&h=324&c=7&r=0&o=7&pid=1.7&rm=3"
+];
+
+let remaining = [...images];
+let left = null;
+let right = null;
+
+const leftImg = document.getElementById("leftImg");
+const rightImg = document.getElementById("rightImg");
+const match = document.getElementById("match");
+const winnerScreen = document.getElementById("winnerScreen");
+const winnerImg = document.getElementById("winnerImg");
+const restartBtn = document.getElementById("restartBtn");
+
+function shuffle(arr) {
+  return arr.sort(() => Math.random() - 0.5);
+}
+
+function nextMatch() {
+  if (remaining.length === 1) {
+    showWinner();
+    return;
+  }
+
+  shuffle(remaining);
+  left = remaining[0];
+  right = remaining[1];
+
+  leftImg.src = left;
+  rightImg.src = right;
+
+  match.classList.remove("hidden");
+  winnerScreen.classList.add("hidden");
+}
+
+leftImg.onclick = () => eliminate(right);
+rightImg.onclick = () => eliminate(left);
+
+function eliminate(loser) {
+  remaining = remaining.filter(img => img !== loser);
+  match.style.opacity = 0;
+  setTimeout(() => {
+    match.style.opacity = 1;
+    nextMatch();
+  }, 300);
+}
+
+function showWinner() {
+  match.classList.add("hidden");
+  winnerImg.src = remaining[0];
+  winnerScreen.classList.remove("hidden");
+}
+
+restartBtn.onclick = () => {
+  remaining = [...images];
+  nextMatch();
+};
+
+nextMatch();
+</script>
+
+</body>
+</html>
